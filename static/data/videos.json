@@ -340,13 +340,37 @@
   }
  },
  "LQStructure-LQR-v0": {
+  "cmaes": {
+   "duration": 2.55,
+   "kb": 15,
+   "poster": "static/video/LQStructure-LQR-v0/cmaes.jpg",
+   "ret": -4.174,
+   "seed": 3,
+   "src": "static/video/LQStructure-LQR-v0/cmaes.mp4"
+  },
+  "fasttd3": {
+   "duration": 2.55,
+   "kb": 15,
+   "poster": "static/video/LQStructure-LQR-v0/fasttd3.jpg",
+   "ret": -2.226,
+   "seed": 3,
+   "src": "static/video/LQStructure-LQR-v0/fasttd3.mp4"
+  },
   "loki": {
    "duration": 2.55,
-   "kb": 14,
+   "kb": 13,
    "poster": "static/video/LQStructure-LQR-v0/loki.jpg",
-   "ret": -4.936,
-   "seed": 0,
+   "ret": -4.883,
+   "seed": 3,
    "src": "static/video/LQStructure-LQR-v0/loki.mp4"
+  },
+  "ppo_ngopt": {
+   "duration": 2.55,
+   "kb": 14,
+   "poster": "static/video/LQStructure-LQR-v0/ppo_ngopt.jpg",
+   "ret": -3.369,
+   "seed": 3,
+   "src": "static/video/LQStructure-LQR-v0/ppo_ngopt.mp4"
   }
  },
  "MicrogridCampus": {

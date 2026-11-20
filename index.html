@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <link rel="stylesheet" href="static/css/site.css?v=2df1d62464">
+  <link rel="stylesheet" href="static/css/site.css?v=b761778ac6">
   <link rel="stylesheet" href="static/css/tech.css?v=f17cfc8d31">
 </head>
 <body>
@@ -202,39 +202,85 @@
 <!-- ======================================================= 4 RESULTS -->
 <section class="block alt" id="results">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">§4</span><div><h2>No single winner.<br>Lots of headroom.</h2><p>Four representative co-design methods (<b>CMA-ES</b>, <b>FastTD3</b>, <b>PPO+NGOpt</b>, <b>LOKI</b>), a matched 4-hour budget and 5 seeds each. None of them solves co-design. <span class="mark">There is a lot of room for innovation.</span></p></div></div>
+    <div class="sec-head reveal"><span class="sec-num">§4</span><div><h2>No single winner.<br>Lots of headroom.</h2><p>Four representative co-design methods (<b>CMA-ES</b>, <b>FastTD3</b>, <b>PPO+NGOpt</b>, <b>LOKI</b>) on 35 presets, a matched 4-hour budget and 5 seeds each. None of them solves co-design. <span class="mark">There is a lot of room for innovation.</span></p></div></div>
 
-    <div class="take reveal">
-      <div class="take-card">
-        <p class="take-k">No single winner</p>
-        <b class="take-n">13<small> of 19</small></b>
-        <p class="take-l">presets where the leading method <b>changes</b> during training.</p>
-        <div class="leaders" aria-label="Final leader on the 19 presets run with all four methods">
-          <div class="lbar"><i style="--w:7;--c:#eb6834" title="FastTD3: 7">7</i><i style="--w:6;--c:#2a78d6" title="CMA-ES: 6">6</i><i style="--w:3;--c:#1baf7a" title="PPO+NGOpt: 3">3</i><i style="--w:3;--c:#4a3aa7" title="LOKI: 3">3</i></div>
-          <div class="lkey"><span style="--w:7"><i style="background:#eb6834"></i>FastTD3</span><span style="--w:6"><i style="background:#2a78d6"></i>CMA-ES</span><span style="--w:3"><i style="background:#1baf7a"></i>PPO+NGOpt</span><span style="--w:3"><i style="background:#4a3aa7"></i>LOKI</span></div>
-          <p class="take-s">Who finishes ahead, out of 19 presets. Every method wins somewhere; none wins everywhere.</p>
-        </div>
-        <ul class="take-facts">
-          <li><b>12 &rarr; 6</b> CMA-ES leads early on 12 presets, but finishes ahead on only 6.</li>
-          <li><b>0</b> methods lead on every domain group.</li>
-        </ul>
+    <div class="take-tabs reveal">
+      <div class="ttabs" role="tablist" aria-label="Results takeaways">
+        <button type="button" role="tab" id="tb-win" aria-controls="tk-win" aria-selected="true">No single winner</button>
+        <button type="button" role="tab" id="tb-head" aria-controls="tk-head" aria-selected="false" tabindex="-1">Headroom</button>
+        <button type="button" role="tab" id="tb-iqm" aria-controls="tk-iqm" aria-selected="false" tabindex="-1">Overall score</button>
+        <button type="button" role="tab" id="tb-cd" aria-controls="tk-cd" aria-selected="false" tabindex="-1">Value of co-design</button>
       </div>
-      <div class="take-card">
-        <p class="take-k">Lots of headroom</p>
-        <b class="take-n" id="hr-max">42%</b>
-        <p class="take-l">is the <b>most</b> any method reaches of the maximum return on our native &amp; warehouse tasks.</p>
-        <div class="headroom" id="headroom" aria-label="Best method's final return as a share of the maximum return, per preset"></div>
-        <p class="take-s">Best method's final return as a share of the maximum, per preset. The dashed line is a solved task.</p>
+
+      <div class="take-card tk" role="tabpanel" id="tk-win" aria-labelledby="tb-win">
+        <div class="tk-grid">
+          <div>
+            <p class="take-k">No single winner</p>
+            <b class="take-n">24<small> of 35</small></b>
+            <p class="take-l">presets where the leading method <b>changes</b> during training.</p>
+            <ul class="take-facts">
+              <li><b>20 &rarr; 9</b> CMA-ES leads early on 20 presets, but finishes ahead on only 9.</li>
+              <li><b>0</b> methods lead on every domain group.</li>
+            </ul>
+          </div>
+          <div class="leaders" aria-label="Final leader on the 35 presets run with all four methods">
+            <div class="lbar"><i style="--w:13;--c:#eb6834" title="FastTD3: 13">13</i><i style="--w:9;--c:#2a78d6" title="CMA-ES: 9">9</i><i style="--w:9;--c:#1baf7a" title="PPO+NGOpt: 9">9</i><i style="--w:4;--c:#4a3aa7" title="LOKI: 4">4</i></div>
+            <div class="lkey"><span style="--w:13"><i style="background:#eb6834"></i>FastTD3</span><span style="--w:9"><i style="background:#2a78d6"></i>CMA-ES</span><span style="--w:9"><i style="background:#1baf7a"></i>PPO+NGOpt</span><span style="--w:4"><i style="background:#4a3aa7"></i>LOKI</span></div>
+            <p class="take-s">Who finishes ahead, out of 35 presets. Every method wins somewhere; none wins everywhere.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="take-card tk" role="tabpanel" id="tk-head" aria-labelledby="tb-head" hidden>
+        <div class="tk-grid">
+          <div>
+            <p class="take-k">Lots of headroom</p>
+            <b class="take-n" id="hr-med">22.7%</b>
+            <p class="take-l">is the <b>median</b>, over 35 presets, of the best method's normalized score.</p>
+          </div>
+          <p class="take-s tk-note">Normalized score: 0 is a uniform-random policy on the base design and 100 the theoretical maximum return (or a physics-based cap where returns are unbounded). Each bar is the best of the four methods on that preset; the dashed line is a solved task.</p>
+        </div>
+        <div class="headroom tk-cols" id="headroom" aria-label="Best method's normalized score per preset"></div>
+      </div>
+
+      <div class="take-card tk" role="tabpanel" id="tk-iqm" aria-labelledby="tb-iqm" hidden>
+        <div class="tk-grid">
+          <div>
+            <p class="take-k">Overall score</p>
+            <b class="take-n" id="iqm-top">13.5</b>
+            <p class="take-l" id="iqm-l">is the highest interquartile mean (IQM) of the normalized score, reached by <b>FastTD3</b>.</p>
+          </div>
+          <div>
+            <div class="headroom" id="iqm" aria-label="IQM of the normalized score per method"></div>
+            <p class="take-s">IQM of the normalized score over all runs on the 35 presets. Each method leads on a different cluster of domains, so read it alongside the per-preset results rather than as a single ranking.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="take-card tk" role="tabpanel" id="tk-cd" aria-labelledby="tb-cd" hidden>
+        <div class="tk-grid">
+          <div>
+            <p class="take-k">Value of co-design</p>
+            <b class="take-n">13<small> of 22</small></b>
+            <p class="take-l">presets where co-design beats a policy trained on the fixed base design, by up to <b>32.5</b> points.</p>
+            <ul class="take-facts">
+              <li><b>13 of 13</b> presets where design search alone falls short of co-design.</li>
+              <li><b>9</b> presets where the fixed-design policy is still ahead: the gap co-design methods have yet to close.</li>
+            </ul>
+          </div>
+          <p class="take-s tk-note">Two controls under the same budget: PPO on the fixed base design (policy only) and NGOpt with a frozen random policy (design only, run where a random policy earns reward). Each bar is the best co-design method's normalized score minus the policy-only score.</p>
+        </div>
+        <div class="headroom tk-cols diverge" id="codesign-gain" aria-label="Best co-design minus policy-only normalized score per preset"></div>
       </div>
     </div>
 
     <div class="bignums reveal">
       <div><b>16.6%</b><span>of balls caught by the best method on Ball Catcher Pitch</span></div>
-      <div><b id="hr-under">5<small>/10</small></b><span>tasks where the best method gets under 2% of the maximum return</span></div>
+      <div><b id="hr-under">11<small>/35</small></b><span>presets where the best method stays below 10% of the achievable score</span></div>
       <div><b>&minus;250</b><span>FastTD3 on NeroGrasp: every fingertip it designed failed structural validation</span></div>
     </div>
 
-    <figure class="paper-fig reveal"><a class="zoom" href="static/images/leader.png" target="_blank" rel="noopener" title="Open full size"><img src="static/images/leader.png" alt="Leading method over the 4-hour training budget on the 19 presets run with all four methods: the leader changes on most presets and differs by domain." loading="lazy"></a><figcaption class="cap"><b>Who is ahead, hour by hour.</b> The ranking depends on the task and on the budget.</figcaption></figure>
+    <figure class="paper-fig leader-fig reveal"><a class="zoom" href="static/images/leader.png" target="_blank" rel="noopener" title="Open full size"><img src="static/images/leader.png" alt="Leading method over the 4-hour training budget on the 35 presets run with all four methods: the leader changes on most presets and differs by domain." loading="lazy"></a><figcaption class="cap"><b>Who is ahead, hour by hour</b> (Figure 8 of the paper), on the 35 presets run with all four methods. The ranking depends on the task and on the budget.</figcaption></figure>
 
     <div class="cta reveal">
       <div><p class="hand">your method here?</p><h3>Beat the scoreboard.</h3><p>Every preset, every baseline, one <code>make_vec</code> call away, as soon as the code is released.</p></div>
@@ -363,7 +409,7 @@ REGISTRY[<span class="s">"MyEnv-v0"</span>] = (<span class="s">"envs.my_env.regi
 <script src="static/js/demo-catcher.js?v=acf140a088"></script>
 <script src="static/js/walker-core.js?v=5d33d8fee9"></script>
 <script src="static/js/demo-walker.js?v=f70b2b65de"></script>
-<script src="static/js/results.js?v=f2713b641d"></script>
+<script src="static/js/results.js?v=7294ed171f"></script>
 <script src="static/js/landscape.js?v=c880d88b2d"></script>
 <script src="static/js/anim.js?v=38891a30b5"></script>
 </body>

@@ -15,10 +15,10 @@ fetches JSON, so `file://` will not work).
 | Playground: Build a catcher | `static/js/catcher-core.js` (2D arm + ballistics, deterministic searches) + `demo-catcher.js` |
 | Playground: Give a walker new legs | `static/js/walker-core.js` (planck.js walker + GA) + `demo-walker.js` |
 | Environment cards + modals | `static/js/envs.js`: the paper's 20 families (Native 7 / Extended 7 / Reframed 6), facts from the codesign-gym README; stills in `static/images/envs/fig3/` are cropped from the paper's Figure 3 |
-| Results takeaway | headroom bars computed from `results.json` (best final return / documented max); HandPickUp-Hammer included (max +10; RotateInHand-Cube and HandPickUp-Cube pay per goal with no fixed max); leader counts (13 of 19, 7/6/3/3, 12 → 6) from `tools/make_leader.py`’s grid over the 19 four-method presets; 16.6% from the paper |
-| Baseline results explorer | `static/data/results.json`, `static/data/videos.json`, `static/video/<preset>/<method>.mp4`; hand presets added by `tools/add_local_presets.py` |
+| Results takeaways (tabs) | `results.json` from the paper's final data: no single winner (24 of 35 leader changes, 13/9/9/4 final leaders, CMA-ES 20 → 9, from Fig. 8), headroom (best method's normalized score per preset; median 22.7%, 11 of 35 below 10%), overall score (IQM of the normalized score, Table 1) and value of co-design (best co-design minus the policy-only control, App. C.2); 16.6% from the paper |
+| Baseline results explorer | `static/data/results.json` (35 presets, by `tools/export_paper_results.py`), `static/data/videos.json`, `static/video/<preset>/<method>.mp4` |
 | Pokémon battle replays | `static/replays/<preset>/<method>-{best,worst}.html`, `static/data/replays.json` |
-| Who-is-ahead grid | `static/images/leader.png` from `results.json` by `tools/make_leader.py` (paper rule; adds the hand presets) |
+| Who-is-ahead grid | `static/images/leader.png`: the paper's Fig. 8 (`codesign-gym-paper/expr_figures/fig_leader_over_training_v2.pdf`, 300 dpi) |
 | Diagrams | `static/figures/*.svg` (+ editable `.drawio` sources) |
 
 ## Regenerating data and media
@@ -26,6 +26,7 @@ fetches JSON, so `file://` will not work).
 All scripts assume `../codesign-gym` is a checkout with `baseline_figures/_wandb_cache.pkl`.
 
 ```bash
+python tools/export_paper_results.py         # results.json (35 presets, curves, normalized scores, IQM, controls) from ../codesign-baselines/exp_results/rebuttal_metrics (the paper's final data)
 python tools/export_results.py [--refresh]  # results.json via codesign-gym/make_figures.py (paper tables) + EXTRA presets (SoftWalkerBeam3D) fetched from wandb
 python tools/fetch_videos.py                # best-seed final-eval video per (preset, method) from wandb; needs wandb login
 PYTHON=python tools/make_showcase.sh        # per-family showcase clips (+ follow-cropped locomotion montage)
