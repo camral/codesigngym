@@ -58,7 +58,7 @@ window.ENV_FAMILIES = [
     note: 'Render from the environment (HexFEM 3D on the Gaps terrain), not a baseline run. Baselines on SoftWalkerBeam3D (CMA-ES, FastTD3, PPO+NGOpt; 5 seeds) are in the results explorer. Return windows are not yet characterised.'
   },
   {
-    id: 'lq', name: 'LQ Structure', sim: 'lq_structure · python-control + cvxpy', tags: ['reframed', 'control'], ids: 3,
+    id: 'lq', name: 'LQ Structure', sim: 'lq_structure · PyTorch (batched) + python-control', tags: ['reframed', 'control'], ids: 3,
     blurb: 'A mass-spring chain with an exact optimum: a sanity check for co-design.',
     design: 'masses, stiffness, damping, actuator + sensor placement', policy: 'regulate against disturbances (LQR / LQG / QP)',
     presets: [['LQR: continuous design, unconstrained control', '0 / −∞'], ['LQG: placement under process + sensor noise', '0 / −∞'], ['QP: actuator saturation, mass/authority budget', '0 / −∞']],
@@ -72,9 +72,9 @@ window.ENV_FAMILIES = [
     example: 'MicrogridRandom',
   },
   {
-    id: 'network', name: 'Wireless Network Placement', sim: 'mobile_env · mobile-env', tags: ['reframed', 'infra'], ids: 3,
+    id: 'network', name: 'Wireless Network Placement', sim: 'mobile_env · PyTorch (batched)', tags: ['reframed', 'infra'], ids: 3,
     blurb: 'Place base stations, then hand moving users between them.',
-    design: 'number, position and transmit power of base stations (count + power budgets)', policy: 'user-to-cell association',
+    design: 'number, position and transmit power of base stations (count + power budgets; no-build zones)', policy: 'user-to-cell association',
     presets: [['Urban: pedestrians, 3–8 small cells', '+100 / −100'], ['Suburban: mixed mobility, 3–7 cells', '+100 / −100'], ['Motorway: sparse, fast, 1–4 macro cells', '+100 / −100']],
     example: 'NetworkUrban',
   },
